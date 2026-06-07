@@ -1,0 +1,22 @@
+{
+  "name": "gabe-halstead-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio website",
+  "scripts": {
+    "minify:css": "cleancss -o static/css/index.min.css static/css/index.css",
+    "minify:js": "terser static/js/index.js -o static/js/index.min.js -c -m",
+    "minify": "npm run minify:css && npm run minify:js",
+    "optimize:images": "node optimize-images.js",
+    "build": "python3 generate_projects.py && npm run optimize:images && npm run minify && hugo build",
+    "serve": "cd public && npx serve -c serve.json",
+    "deploy": "scp -P $DEPLOY_PORT -r public/* $DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
+  },
+  "devDependencies": {
+    "clean-css-cli": "^5.6.3",
+    "sharp": "^0.33.1",
+    "terser": "^5.31.0"
+  },
+  "dependencies": {
+    "sharp": "^0.33.1"
+  }
+}

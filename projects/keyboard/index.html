@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keyboard</title>
+    <meta
+      name="description"
+      content="Hand-wired keyboard project of Gabriel Halstead, Computer Science Student and System Developer."
+    />
+
+    <meta property="og:title" content="Gabriel Halstead's Keyboard" />
+    <meta
+      property="og:description"
+      content="School project stemming from personal interest. Hand-wired keyboard with custom firmware to learn close to the hardware."
+    />
+    <meta property="og:image" content="med/ninja-ex.avif" />
+    <meta property="og:url" content="https://gabe.halste.ad" />
+
+    <link rel="icon" href="med/ninja-head.avif" type="image/avif" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <style>
+      :root {
+        --Custom: "Comic Relief", sans-serif;
+        /* CUSTOMIZE LOADER HERE: */
+        --loader-color: #16407a; /* Spinner color and text color */
+        --loader-bg: #ede4b3; /* Background color of overlay */
+      }
+      body {
+        margin: 0;
+        overflow: auto;
+        width: 100vw;
+        height: 100vh;
+        scroll-behavior: none;
+        background-color: #ede4b3;
+        text-align: center;
+      }
+      h1 {
+        font-size: 7vh;
+        text-align: center;
+        font-family: var(--Custom);
+        color: #fff8e1;
+        margin: 5vw;
+      }
+      p {
+        font-size: 3vh;
+        text-align: justify;
+        font-family: var(--Custom);
+        color: #2e2e2e;
+        margin-left: 5vw;
+        margin-right: 5vw;
+        /* margin: 5vw; */
+        margin-top: 10vh;
+      }
+      li {
+        font-size: 3vh;
+        font-family: var(--Custom);
+        color: #2e2e2e;
+        /* margin: 5vw; */
+        text-align: left;
+      }
+      .header-img {
+        width: 100vw;
+        height: 20vh;
+        object-fit: cover;
+        top: 0;
+        position: absolute;
+        transform: translateX(-50%);
+        z-index: -2;
+      }
+      .header-overlay {
+        width: 100vw;
+        height: 20vh;
+        background-color: rgba(0, 0, 0, 0.6);
+        top: 0;
+        position: absolute;
+        /* transform: translateX(-50%); */
+        z-index: -1;
+      }
+      .float-left {
+        float: left;
+        margin: 2vw;
+        margin-left: -4vw;
+        width: 40vw;
+        height: auto;
+      }
+      .float-right {
+        float: right;
+        margin: 2vw;
+        margin-right: 0;
+        width: 40vw;
+        height: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header-overlay"></div>
+    <img
+      class="header-img"
+      src="keyboard-pico.jpg"
+      alt="Keyboard Header Image"
+    />
+    <h1>Keyboard</h1>
+    <p>
+      &emsp; If you knew me as a kid, you know I despised computers with a
+      passion. But over time I began to see the useful side of what they can be,
+      and with that, the amount of typing I did increased greatly. In high
+      school, I went looking for a keyboard and fell down the rabbit hole of
+      options. Mechanical keyboards were something I had never heard of before,
+      and I had a great interest in ortholinear, which led to leaning about
+      <u>corne layouts</u>. <br /><br />
+      &emsp; As I shopped around for these fascinating options, I slid down the
+      slippery slope that exists with so much technology. I realized that even
+      to get the most basic PCB at the time (pandemic inflation) meant spending
+      erroneous amounts of money. I understood what a basic component they were,
+      and whenever faced with such a challenge, may family knows me for the
+      phrase <u>"let's make our own!"</u>. So I looked into cheaper boards and
+      found the <u>Raspberry Pi Pico</u> to fit my price goals well. Lucky for
+      me, I'm not the first person to ever try doing this, and Scott Keebs
+      tutorials on hand-wiring were a huge encouragement. <br /><br />
+      &emsp; I bought some components, but waited to start building until I had
+      more time. Fall of Junior year, I took the <u>Embedded Systems</u> class
+      as an elective. I didn't know what to expect, but the directive of the
+      class was to make an embedded system. The open-ended form of the project
+      got me excited! After considering all the things I wanted to do, I settled
+      on the project I was ready to start outside of class. May as well do it
+      for credit! <br /><br />
+      &emsp; Three people joined me in my endeavour. The keyboard was perfect
+      for the class, with the best range of exposure to low-level concepts and
+      scalable difficulty.
+    </p>
+    <p>
+      We had these components to work with:<img
+        src="/projects/keyboard/keyboard-components.avif"
+        atl="Keyboard components laid out"
+        class="float-right"
+      />
+    </p>
+    <div style="text-align: center; display: flex">
+      <ul>
+        <li>2 Raspberry Pi Picos (W)</li>
+        <li>70 mechanical keyboard switches (variety pack)</li>
+        <li>Rotary encoder</li>
+        <li>Octal 4-digit display</li>
+        <li>Plexiglass</li>
+      </ul>
+      <ul>
+        <li>20 gague wire</li>
+        <li>solder</li>
+        <li>PETG</li>
+      </ul>
+    </div>
+    <p></p>
+  </body>
+</html>

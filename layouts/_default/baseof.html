@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ .Title }}</title>
+    {{ with .Params.description }}
+    <meta name="description" content="{{ . }}" />
+    {{ end }}
+
+    <!-- Preconnect hints for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="preconnect" href="https://www.google-analytics.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Roboto+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <nav class="main-nav">
+      <div class="nav-container">
+        <a href="/" class="nav-logo">{{ .Site.Title }}</a>
+        <div class="nav-links">
+          <a href="/projects">Projects</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>{{ block "main" . }}{{ end }}</main>
+
+    <footer class="main-footer">
+      <p>{{ now.Year }} {{ .Site.Title }}.</p>
+    </footer>
+
+    <!-- Google Analytics (deferred for performance) -->
+    <script>
+      window.addEventListener("load", function () {
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=G-CM4CS0CGFN";
+        document.head.appendChild(script);
+
+        script.onload = function () {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag("js", new Date());
+          gtag("config", "G-CM4CS0CGFN");
+        };
+      });
+    </script>
+  </body>
+</html>

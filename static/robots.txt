@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gabe.halste.ad/sitemap.xml
+
+# Disallow crawling of temporary or private directories
+Disallow: /node_modules/
+Disallow: /.git/
+Disallow: /.venv/

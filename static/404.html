@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>404</title>
+    <style type="text/css">
+      body {
+        background-color: #222222;
+        overflow: hidden;
+      }
+      .menu-container {
+        background-color: none;
+        width: 200px;
+        height: auto;
+        border: 7px solid #f69600ff;
+        border-radius: 10px;
+      }
+      .menu-button {
+        border: 0px;
+        border-radius: 10px;
+        background-color: #f69600ff;
+        color: black;
+        padding: 16px 32px;
+        text-align: center;
+        text-decoration: none;
+        display: block;
+        font-size: 15px;
+        margin: auto;
+        margin-top: 30px;
+        margin-bottom: 30px;
+        transition-duration: 0.4s;
+        cursor: pointer;
+        width: 120px;
+      }
+
+      .menu-button:hover {
+        width: 200px;
+        border-radius: 0px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-CM4CS0CGFN"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-CM4CS0CGFN");
+    </script>
+    <div style="width: 100vw; height: 100vh; align-content: center">
+      <img
+        src="med/ninja-head.png"
+        alt="404"
+        style="width: 50vw; height: auto; left: 50%; position: sticky"
+        transform: translateX(-50%);
+      />
+
+      <p style="text-align: center; color: #f69600ff; font-size: 30px">
+        Sorry, 404: my fault
+      </p>
+      <div class="menu-container" style="margin: auto">
+        <button class="menu-button" onclick="history.back()" ;>Go Back</button>
+      </div>
+    </div>
+    <script>
+      // Assuming this gets called every time new content loads...
+      function onNewPage() {
+        var heading = document.querySelector("button");
+        heading.focus();
+        // You can also update the page title :)
+        document.title = heading.textContent;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{{ define "main" }}
+<div class="container">
+    <section class="project-header" style="height: 50vh; margin-bottom: 2rem;">
+        <div class="header-overlay"></div>
+        <h1 class="project-title">{{ .Site.Title }}</h1>
+    </section>
+    
+    <div class="content-section">
+        <h2 style="text-align: center; margin-bottom: 2rem;">My Projects</h2>
+        <ul class="materials-grid">
+            {{ range where .Site.RegularPages "Section" "projects" }}
+            <li>
+                <a href="{{ .RelPermalink }}" style="display: block; padding: 1rem; color: var(--text-accent); text-decoration: none; font-weight: bold;">
+                    {{ .Title }}
+                </a>
+            </li>
+            {{ end }}
+        </ul>
+    </div>
+</div>
+{{ end }}

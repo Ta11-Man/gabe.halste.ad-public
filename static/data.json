@@ -1,0 +1,321 @@
+{
+  "projects": [
+    {
+      "id": "server",
+      "title": "Server",
+      "description": "Home server set up on a raspberry pi to run all of my internet needs! Runs this website and various other tools.",
+      "folder": "server",
+      "image": "projects/server/pi-on-shelf-low.avif",
+      "link": "/projects/server",
+      "paragraphs": [
+        "This project is at the top for a reason, it's really big...",
+        "In high school I had so much time for working on fun things that taught me more than class work does.  Exploring concepts freely and going down rabbit holes of knowledge and learning is an absolute joy. Over winter break of 24-25, I bought a raspberry Pi 5 to work on and see what I could do.",
+        "The experience of using SSH on the Purdue Data system was so fun, I wanted to be able to do that myself outside of school.  I ordered a little Raspberry Pi 5 over winter break of 24-25, set it up with a nice cooling case from Piroman, and installed Ubuntu OS. My professor had told me that once you open something up to the internet, you are under attack.  \"Try it\". So I did, using some really nice security features and configurations to <u>change the default ssh port</u>, disallow password login (key-gen all the way), blacklist after a few failed attempts (<u>Fail2Ban</u>), and <u>Uncomplicated Firewall (UFW)</u> to block all ports that I'm not using.",
+        "I set up a portfolio <u>website with Nginx</u> (this is running on that server), and general set up to make it feel like home. Part of that was setting up NeoVim in a new way, custom Lua. I set up Minecraft as quickly as I could so my friends would have time to play with me during the break.",
+        "At one point, I realized Minecraft would be the last thing I could work on for it during that break.  A raspberry Pi is not meant for such a heavy task as 8 people playing Minecraft around the country. It took a lot of work and has become a fun thing to maintain. I overclocked the CPU and GPU to run at 3Ghz and 1Ghz respectively.  Now when I play, I keep a screen up on the side with btop (or htop) displaying system metrics so I know if people are loading parts of Minecraft that will collectively crash it, and give an early warning or log off if the system is overloaded and about to kick us off.",
+        "If you want to know more about how it's run, feel free to visit the <a href=\"/projects/minecraft\">minecraft project</a> page, or the dedicated <a href=\"https://halste.ad/minecraft\">minecraft page</a>. There is a lot more I plan to do, but it makes me happy having my little Pi online and protected from the big scary world."
+      ]
+    },
+    {
+      "id": "boiler-map",
+      "title": "BoilerMaps",
+      "description": "Mobile app map of Purdue's campus with indoor positioning and navigation.",
+      "folder": "boiler-map",
+      "image": "projects/boiler-map/1-boiler-maps-logo.avif",
+      "link": "/projects/boiler-map",
+      "paragraphs": [
+        "My friends and I found ourselves in Software Engineering class at the end of Junior year, eager to collaborate on something big. Since we knew our team of five coming in, we had the first two weeks to hash out our project ideas. After meetings for hours, we decided that mobile development would add the most to our education and feel incredibly rewarding. And that our easiest target audience was the students of Purdue. We thought about our challenges in the early days of freshman year, and BoilerMaps was born.",
+        "Because of the slow start in class, we had some time to trial run various tech stacks. I proposed <u>Flutter</u> at first and made some quick prototypes to show the team. It was good, but my teammate Shreya proposed <u>React Native</u>, specifically with <u>Expo Go</u>. The ease of setting up her first prototype was incredible, and thus we went with it. We were working with 4 iPhones and an Android (me), so cross-functional design was a must. We had a few APIs attached, including Google Maps and Firebase for user account syncing.",
+        "We split into two teams from the beginning, one to work on our endgame app interface and UX flow, and the other to research and experiment with the indoor positioning system (IPS). I did a lot of proposing at the start about how we could find user location indoors, as GPS is accurate within some 3-10 meters outdoors, but we needed the lower end of that indoors where the satellite's connection is weak. We wanted to use existing resources on campus, so we looked into using WiFi signals and triangulating location from there. Although the research showed it was possible, the polling rate on iPhone was capped at once in 30 seconds, not fast enough for real-time.",
+        "<br>I joined the interfacing team after that, but the IPS team continued work and discovered a few important things. Bluetooth would not work ambiently, we would need to place beacons which was overhead we hoped to avoid. They leaned into the idea of using magnetic field mapping, and each person took a separate approach to building a mock, later joining to see what was best. Daniel experimented with stationary data and using dead-reckoning to balance factors of calculation. Neha took a similar approach, but included a custom active step counter and heading calculation to predict travel direction. Both tried to use KNN to find the closest point on the map, and did extensive ML training on this data models. They required a lot of data collection, which was a whole-team effort.",
+        "Both results showed progress, and we joined their methods for our end product. The step count and heading were great for fast updating user location, and magnetic data server as a ground truth of where the user might be. Connecting the IPS backend was not nearly as hard as I thought, considering the transition between Google location services and our algorithm.",
+        "The interface team was hard at work the whole time, trying to make the most sensible and feature-rich experience possible. Tory and Shreya worked on Firebase integration and schema planning while I connected and themed Google Maps API. We included a friends list and lost and found page to recover items left around campus. Theming and consistency were a big focus. This is in the time when AI coding is at a peak, and Claude Code was an amazing tool for us to refactor and add features as a team. I handled the transition between indoor and outdoor maps, leveraging on zoom level logic to keep the map clean as the user zooms out.",
+        "There are some things that cannot be done in the time constraint of a hackathon, which is why it is so rewarding to have a whole semester to work together. This team was amazing and I would gladly work with them again. Our presentation went well and I am proud of what we made."
+      ],
+      "github_url": "https://github.com/Shreyav1231/Boiler-Maps"
+    },
+    {
+      "id": "keyboard",
+      "title": "Keyboard",
+      "description": "School project stemming from personal interest. Hand-wired keyboard with custom firmware to learn close to the hardware.",
+      "folder": "keyboard",
+      "image": "projects/keyboard/keyboard-wire.avif",
+      "link": "/projects/keyboard",
+      "paragraphs": [
+        "If you knew me as a kid, you know I despised computers with a passion. But over time I began to see the useful side of what they can be, and with that, the amount of typing I did increased greatly. In high school, I went looking for a keyboard and fell down the rabbit hole of options. Mechanical keyboards were something I had never heard of before, and I had a great interest in ortholinear, which led to leaning about <u>corne layouts</u>.",
+        "As I shopped around for these fascinating options, I slid down the slippery slope that exists with so much technology. I realized that even getting the most basic PCB at the time (pandemic inflation) meant spending erroneous amounts of money. I understood what a basic component they were, and whenever faced with such a challenge, may family knows me for the phrase <u>\"let's make our own!\"</u>. So I looked into cheaper boards and found the <u>Raspberry Pi Pico</u> to fit my price goals well. Lucky for me, I'm not the first person to ever try doing this, and Scott Keebs tutorials on hand-wiring were a huge encouragement.",
+        "I bought some components, but waited to start building until I had more time. Fall of Junior year, I took the <u>Embedded Systems</u> class as an elective. I didn't know what to expect, but the directive of the class was to make an embedded system. The open-ended form of the project got me excited! After considering all the things I wanted to do, I settled on the project I was ready to start outside of class. May as well do it for credit!",
+        "Three people joined me in my endeavour. The keyboard was perfect for the class, with the best range of exposure to low-level concepts and scalable difficulty. Purdue's maker space, Bechtel, was a great resource to us.  We made frequent use of the <u>soldering lab</u> and <u>3D printers</u>, and the lab supervisors were our greatest resource in learning to <u>debug hardware and software</u> in tandem.  We met frequently to revise our design and make progress toward the end goal of a functional keyboard.",
+        "And in the end, our efforts were worth the while!  I got the firmware up and working, with a layered design to fit the tight format.  We researched QMK firmware software, but <u>Arduino IDE</u> was a huge benifit for learning the more embedded side of our project. I mocked out the layer layout as an Inkscape SVG, and got all the keys tested (one column was misswired).  We never got keycaps on there, but the rough model was completely functional.  The final step was to present in class, with requires <u>strong communication</u> and marketing from all members.  After explaining the processes followed and lessons learned, along with the result, the professor was very happy.",
+        "We ended with an A+ in the class, a satisfying ending to a long labor of love.  I can't wait for my next soldering project!"
+      ]
+    },
+    {
+      "id": "smart-farm",
+      "title": "Smart Farm",
+      "description": "Setting up sensors on Purdue's student farm.  Fullstack pipeline to get data from the \"farm to table\" for PhD student thesis research.",
+      "folder": "smart-farm",
+      "image": "projects/smart-farm/battery-chain.avif",
+      "link": "/projects/smart-farm",
+      "paragraphs": [
+        "After regularly attending Digital Agriculture Club meetings, Ankita Raturi, the club advisor mentioned that the lab she is from is always hiring undergraduate research interns. I never looked for research, but I really liked working with Ankita and the students from the lab so I asked for more information. I'm so glad I did, because it has been the best professional opportunity offered to me yet!",
+        "I began working officially in January of 2025 with Tam Bureetes, a PhD student in the lab working on his thesis on small farms using data to aid decision making.  We started by acquiring sensors, and as a nice into to lab work, I wrote up document inventory of everything we got.",
+        "We tested each sensor for accuracy and noted resolution of measurements or any notes that might be important later.  Plenty of time went into connecting the LoRaWAN to a gateway in our lab, after communicating with Purdue OATS for testing. We connected that gateway to a computer we built in the lab for general use. The sensors were working on <u>LoRa</u> and the gateway passed data packets to the lab server via <u>MQTTX</u>, entering a Postgresql <u>SQL</u> database.",
+        "I had a break from school and poured time into leaning Angular framework and building a dashboard to display data from the database. Just this part taught me many things about <u>Github, Angular, Python APIs</u>, and general software development. I got to use material interface to make a dynamically loadable table with variable query and Leaflet for a map of the sensors out on the Purdue Student farm.",
+        "I should take a minute here to give extra appreciation to my leadership. Professor Raturi has been so flexible and understanding with my learning, and Tam has been a legendary mentor to me. He has a great understanding of the development best practice and has explained the smallest details to help me learn. I understand the value of a good mentor now.",
+        "Once we had this dashboard done, my responsibilities shifted. Tam began writing intensely as PhD students do. Now I am taking on new roles in the lab and preparing for my next project."
+      ]
+    },
+    {
+      "id": "minecraft",
+      "title": "Server: Minecraft",
+      "description": "Setting up a Minecraft server on my home server to play with friends and family!  Learning how to optimize so my humble pi can handle many people at once.",
+      "folder": "minecraft",
+      "image": "projects/minecraft/spawn-edit.avif",
+      "link": "/projects/minecraft",
+      "paragraphs": [
+        "This sub-project of my home server became the focus point of my winter break in 24-25. As tricky as it was to set up, I'm glad there is so much support for this in existing documents. I used the <u>docker image</u> you find if you search for Minecraft server setup.",
+        "My poor little Pi isn't built for such heavy stuff as 8 players logging in from around the country. I leapt into solving this unforeseen problem, first by switching loaders from Vanilla to Fabric so I could use optimization mods.",
+        "I got a bit tempted by my childhood dreams of crazy Minecraft modding (which I never did) and added plenty of <u>non-essential mods</u> to the server. I customized everything I could think to and set the settings nice and low for render distance to boost player count. I also <u>overclocked the Pi to 3Ghz</u> which was a pretty good move. It takes more to overload it now, which is awesome.",
+        "Now I keep a <a href=\"https://halste.ad/minecraft\">website</a> up for my amazing users (friends) to keep up with the status.  It has lots of general information, and live map and player status. I try to keep everything on my <u>websites loaded dynamically</u>, so website info comes from a json file. I made a <u>script that downloads mods</u> from the list on that file, so now when updating versions, I can easily use my <u>automation</u> to get the newest mods that fit the new version, and see what might be outdated.",
+        "This project taught me a lot about automation, security, resource management, and serving customers.  Luckily and sadly, my friends are not at all picky.  It's so much fun to maintain, and to play!"
+      ],
+      "github_url": "https://github.com/Ta11-Man/minecraft-server"
+    },
+    {
+      "id": "shell",
+      "title": "Shell",
+      "description": "School project to build a custom shell in C. Learned a lot about process management and grammar rules.",
+      "folder": "shell",
+      "image": "projects/shell/shell-thumb.avif",
+      "link": "/projects/shell",
+      "paragraphs": [
+        "As part of my class work for CS 252 (Systems Programming), I was required to build a custom shell in C.  It was broken down into a series of tasks, each growing the functionality of the shell. The first task was to add grammar and parse words based on their position or special characters.  I added all the expected characters: quoted strings, $variables, file IO with redirects, etc.",
+        "The second task was to run processes in the shell.  This required employing process management using fork() and exec() system calls.  Once data piping was involved, I began to struggle. Looking back it is ironic to me that such a small function was so difficult.",
+        "The final significant task was wildcarding.  I had a great understanding of how to do this and use regex to its fullest. This is even more ironic because that function is huge! But with a great recursive design, I'm very proud of the result.",
+        "And I'm happy to say that I also got extra credit.  These tasks included tab completion, a source file, and variable prompts. It was a very good project that taught me a lot about computer management and why systems work the way they do."
+      ]
+    },
+    {
+      "id": "commercial",
+      "title": "Commercial",
+      "description": "Recreation of a Kroger commercial as a spoof. How I fell in love with Blender and my largest animation complete. An independent high school interest project.",
+      "folder": "commercial",
+      "image": "projects/commercial/commercial-thumb.avif",
+      "link": "/projects/commercial",
+      "embed": "https://youtu.be/KwPMW6cNflQ",
+      "paragraphs": [
+        "I enjoy CAD modeling a lot, and have a great foundation due to TinkerCAD by Autodesk.  But in the second half of high school, I wanted to grow out of it into something with more professional features.  I looked through Autodesk's options and Fusion seemed like the obvious choice, but being the humble homeschooler I was, I struggled to get an academic license.  All the programs they offered were so expensive, so I went on a search for a free option. Lots of things came up, and <u>my interest in open-source was just starting</u>.  </br>&emsp;The software called Blender came to my attention, and version 2.7 had just dropped with its clean, new interface. I followed the official video tutorial and fell in love. I installed a plugin for 3D modeling, but my focus shifted to animation. After stumbling through some tutorials, I started <u>recreating an animated Kroger commercial</u> I liked a lot.  It is shown below.",
+        "I worked with vehemence to animate the commercial. It was so exciting and I had no experience with so many things, but as I needed to know <u>I learned the correct way</u> of doing things. After what I now know was a ridiculous amount of work and time, I rendered this quick scene to show my cousins right before we left on a trip, shown above. In Junior year of high school, I was taking a class called \"Digital Savvy\". Part of it was learning HTML basics.  As with all fun things, I went way above and beyond with the thrill of realizing something I thought would be difficult was actually incredibly simple! I made myself a website to show off my little animation clips. I also wanted to put something from my big Kroger spoof up, so I went back to work on it and got the following animation, showing <u>significantly more progress with modeling, material design, and especially rigging</u>.",
+        "I didn't get back into it for a bit, but once I did everything moved fast.  One of those big ambitious projects that often never see the light of finish work was actually done. Many hours of work for this double-length parody of Kroger's \"Driver Duets\", titled \"Croger: Old is Fresher Than New\":",
+        "I would not say I moved far past that in skill, and it was my best finished animation by a long shot. I think I could do better now, but work took up my time shortly after finishing Croger, and after that it was college. Hopefully I'll have some time to re-enter this hobby again, or work with these skills. Anyway, I hope you enjoy it as much as I do!"
+      ]
+    },
+    {
+      "id": "compiler",
+      "title": "Compiler",
+      "description": "School project to build a compiler for simplified C. Learned a lot about parsing and code generation, namely assembly (x86).",
+      "folder": "compiler",
+      "image": "projects/compiler/asm-gen.avif",
+      "link": "/projects/compiler",
+      "paragraphs": [
+        "In my class, CS 250 (Computer Architecture), we were assigned a project to build a compiler for simplified C.  We had learned how to write programs in ASM x86, anything we would write in C.  The final project was to create a compiler that would make the first step turning code into machine instructions.",
+        "Beyond the simpler parts, I added some extra credit features to use ternary operators, short circuiting, and unrolling constant loops."
+      ]
+    },
+    {
+      "id": "bracket",
+      "title": "Solar Bracket",
+      "description": "3D-printed solar panel mounting bracket designed to keep panels secure in our family RV.",
+      "folder": "bracket",
+      "image": "projects/bracket/printer-head.avif",
+      "link": "/projects/bracket",
+      "paragraphs": [
+        "I printed a lot of 3D parts in high school. So many things that would be hard to find otherwise, I had a focus on functional parts. I made countless caps and covers for this and that.  There were a few things I made for education, just to see if I could.",
+        "My best design was a solar panel mounting bracket for our family RV. There was a <u>tight space constraint</u> where the panels needed to be stored securely. I used <u>TinkerCAD</u> and printed a four-part sliding bracket system in two tries.",
+        "The final result was a clean design that keeps the panels secure on the road and made it easy to get them in and out. A front foot hold keeps them slid back, a guide behind the counter creates a track for them to slide on.  And a two part drop-in clamp keeps them from tipping around."
+      ],
+      "github_url": "https://github.com/Ta11-Man/solar-bracket"
+    },
+    {
+      "id": "robot-arm",
+      "title": "Robot Arm",
+      "description": "Class project to learn robotic simulation and virtual training before deployment. Worked with a team to reinvent the wheel of inverse kinematics for the purpose of learning.",
+      "folder": "robot-arm",
+      "image": "projects/robot-arm/arm-training.avif",
+      "link": "/projects/robot-arm",
+      "paragraphs": [
+        "This lasted multiple semesters and I was only in the class for the first semester. As such, I didn't get to see the arm used in the real world. But I did develop a great understanding of basic robotic training and the tools used in industry.",
+        "This class was a partnership with GE, hoping to inspire students to develop <u>AI robotic systems</u> for more adaptive production lines. In my semester, there were around 5 teams working on the same learning projects.",
+        "My team wrote python scripts to manually inverse the kinematics of the arm, avoid a barrier, and transfer an object in a random location from one bin to another. We deveolped a trajectory prediction model to avoid collisions and overshooting, which was a big issue in the original code.",
+        "Our simulation successfully completed the task and reduced noise in the arm's movements by more than 99%. We worked heavily on the math involved in movement of real-world systems."
+      ],
+      "github_url": "https://github.com/ansht3/ge-ai-s24"
+    },
+    {
+      "id": "broody-hen",
+      "title": "Broody Hen",
+      "description": "A game I wrote in high school using Scratch. A story about our chickens, with my hand-made pixel art.",
+      "folder": "broody-hen",
+      "image": "projects/broody-hen/fight-area.avif",
+      "link": "/projects/broody-hen",
+      "paragraphs": [
+        "I wrote this game to contain multiple scenes that out can walk through in 2D, both as a platformer and in traversal style. The movement is complex logic with all the features you would expect from a video game including arrow keys, jump with space, and attack/interact with the Z key. Throughout the game you will hear ambient sound that I recorded with my own chickens based on where you go.",
+        "Upon starting, you are asked to name your character.  The name you provide will be used in dialogs to improve the immersive feeling of environments. You are then free to roam around (slowly), but might struggle to know what to do. If you walk up to the coop, you'll be able to enter and talk to Bobody, my hen.  She will explain that you probably came to the coop to lay an egg, but first you'll need to eat and drink lots, and complete other tasks that she only hints toward.",
+        "If you try to leave the main area, you will be told to eat and/or drink more, which you can do at the feeder and waterer. Once you have enough food and water, indicated in the top left corner of the screen, you can \"freerange\" out of the fence.",
+        "Once you freerange, you will be out with the other hens, the ISAs who are looking for foliage, important nutrition for laying eggs.  Plants will be generated randomly in this area each time you enter, and you can interact with these plants to eat them and fill your crop, another requirement of laying an egg, the final goal of the game.",
+        "The fourth and last requirement is to spend time in the sun. This takes the form of a boss battle with our rooster. This area is entered at the top left of freeranging, and the rooster will go through 3 unique attack patterns based on the stage and location you are in currently. If he wins, you will be reduced in crop and food numbers, and if you win you are ready to lay an egg.",
+        "After completing these tasks daily for our little hen, you can return to the coop and lay an egg next to Bobody, and receive a short egg laying animation before a winning screen is displayed."
+      ]
+    },
+    {
+      "id": "code-breakers",
+      "title": "Code Breakers",
+      "description": "Certificate program final project to learn Python at a working level. This project made me very comfortable with the software side of Python.",
+      "folder": "code-breakers",
+      "image": "projects/code-breakers/spiral_test.avif",
+      "link": "/projects/code-breakers",
+      "paragraphs": [
+        "My freshman class was in Java, which was great because that was my (minimal) high school experience. As time went on, I realized that most of my peers had a lot of experience with Python, which I once thought was a hobbyists language. I wanted to be able to work in this common language, so I went looking for learning opportunities.  Data Mine taught me the data side, <u>Pandas</u> and quick one-line operations, but I wanted to know it more algorithmically.",
+        "A friend of mine studying Biology mentioned that she was taking Purdue's EBEC class, geared toward people who want to learn to code but don't need to for their usual class work. It was in Python, so I went for it.  The class was well broken down, and based on my experience, it was never overwhelming.  I gained a great comfort working with Python and its various libraries, including Turtles (which came in very handy recently).",
+        "The final project was very large and complex in its requirements. A game much like Wordle, but with a 6-digit number. I created menus and a beautifully broken down code interface with lots of helper functions to simplify the code the the core functionalities. If you want to view my work in the class, check out the Github!"
+      ],
+      "github_url": "https://github.com/Ta11-Man/ebec-python"
+    },
+    {
+      "id": "font",
+      "title": "Font",
+      "description": "Custom font. This was a very fun early high school project that gave me a curiosity toward what can be done with open-source software.",
+      "folder": "font",
+      "image": "projects/font/font-edit.avif",
+      "link": "/projects/font",
+      "paragraphs": [
+        "On my high school trek to find all the best open-source software, I stumbled upon <u>FontForge</u>. I thought back to one of my favorite television characters, Brick from The Middle. He was fascinated by fonts, and now I had the chance to make one!",
+        "I started without a moment's consideration for studying what makes a good typeface. <u>Inkscape</u> was my go-to tool, and I tried to standardize sizings. I wanted a font that would reflect my distinct handwriting style. Slashes through simpler anyone ever slashed!",
+        "It could have been made bolder for sure, but I think the result is not bad at all.  It looks illegible in a terminal sadly, but for something I had never done I have no regrets. I added nice <u>ligatures</u>, which is when two characters connect.  For instance, some fonts connect \"f\" and \"i\" to make \"fi\" look better.",
+        "I made custom <u>caret spacing</u> for the font, which was really a patch for what I meant to be a monospace. Shoot me a message if you want to try it out!"
+      ],
+      "github_url": "https://github.com/Ta11-Man/High-Standard"
+    },
+    {
+      "id": "clocks",
+      "title": "Clocks",
+      "description": "A collection of clocks that I am trying to fix.  I get them for as cheaply as possible and repair what I can to get them running again.  Hoping to branch into pocket watches as well.",
+      "folder": "clocks",
+      "image": "projects/clocks/clock-thumb.avif",
+      "link": "/projects/clocks",
+      "paragraphs": [
+        "I have always been fascinated by clocks, especially mechanical clocks. Mechanical systems are lovely to think about. Growing up, I would watch the grandfather clock in my grandparent's house strike the hours and wonder at how ti was made, what made it tick.",
+        "As a teenager I enjoyed any antiques, and eventually found an anniversary clock for cheap at a shop. It was in pretty good shape, but definitely not running.  I took it apart and cleaned it up since it was full of dust. I ordered a replacement cable because the original was bent. My heart filled with joy when at last it ran!",
+        "I have since found a few more clocks, and I am working on a few more. I have acquired two pocket watches, but not yet the fine tools to fix them.  College keeps me busy, but eventually I'l be fixing the rest of my broken gadgets and probably giving some nice wedding gifts ;)"
+      ]
+    },
+    {
+      "id": "knife",
+      "title": "Subnautica Knife",
+      "description": "Quarter inch steel knife cut from an old mower blade, turned into a Subnautica knife for Charles.  Made using (a lot of) metal cutting/grinding and 3D printing.",
+      "folder": "knife",
+      "image": "projects/knife/knife-thumb.avif",
+      "link": "/projects/knife",
+      "paragraphs": [
+        "Work in progress. Building a prototype of the knife from Subnautica (the video game) out of an old lawn mower blade. Using 3D printed handle, and trying to figure out how to create the smooth chrome finish on hard metals."
+      ]
+    },
+    {
+      "id": "email",
+      "title": "Server: Email",
+      "description": "Email set up on my home server using MailCow so my family can use first@last_name emails!",
+      "folder": "email",
+      "image": "projects/email/email-thumb.avif",
+      "link": "/projects/email",
+      "paragraphs": [
+        "I am going to set up email on my home server using MailCow. This project is not yet started, updates to come."
+      ]
+    }
+  ],
+  "about": {
+    "title": "About",
+    "description": "I'm Gabriel Halstead, a Computer Science student and system developer with a passion for building tools and understanding how things work. I love working with open-source software and creating practical solutions to real problems.",
+    "resumeUrl": "GWH-resume.pdf",
+    "education": {
+      "school": "Purdue University",
+      "degree": "B.S. in Computer Science",
+      "details": [
+        "Concentration in Systems Programming",
+        "Minor in Data Driven Agriculture",
+        "Expected Graduation: May 2027"
+      ]
+    },
+    "skills": {
+      "languages": [
+        "C",
+        "C++",
+        "Python",
+        "Java",
+        "JavaScript",
+        "HTML/CSS",
+        "Rust"
+      ],
+      "tools": [
+        "Git",
+        "Docker",
+        "Linux",
+        "GDB",
+        "Valgrind",
+        "Wireshark",
+        "LaTeX"
+      ],
+      "frameworks": ["Angular", "React", "Node.js", "Express", "Flask"]
+    },
+    "experience": [
+      {
+        "title": "Undergraduate Researcher",
+        "org": "Purdue Axilab Lab",
+        "date": "Jan 2025 - Present",
+        "desc": "Developing full-stack IoT solutions for agricultural data collection and visualization."
+      },
+      {
+        "title": "Teaching Assistant",
+        "org": "Purdue University - CS 252",
+        "date": "Jun 2025 - Present",
+        "desc": "Teaching low-level systems, operating systems, and network security."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Please feel free to contact me using the link buttons on the right of the screen! I respond quickly to email inquiries and keep an eye on LinkedIn as well.",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/gabriel-halstead/",
+        "image": "med/linkedin-paper.avif",
+        "type": "linkedin"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://Ta11-Man.github.io",
+        "image": "med/github-paper.avif",
+        "type": "github"
+      },
+      {
+        "label": "Email",
+        "url": "mailto:gwolfh@duck.com",
+        "image": "med/envelope-blue.avif",
+        "type": "email"
+      }
+    ]
+  },
+  "home": {
+    "title": "Gabe Halstead",
+    "subtitle": "Computer Science Student & System Developer",
+    "taglines": ["Integrity and Enthusiasm in Computer Systems."],
+    "optional": [
+      "I fight for the users.",
+      "Making computers work for you.",
+      "The world needs fewer taglines.",
+      "You want passion? I have it!",
+      "Don't trust the process."
+    ]
+  }
+}

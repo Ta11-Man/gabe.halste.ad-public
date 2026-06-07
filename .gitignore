@@ -1,0 +1,138 @@
+# unnecessary
+photo-edits/
+content/
+build_log*.txt
+*.png
+*.jpg
+
+# Build artifacts
+build/
+dist/
+target/
+public/
+*.o
+*.a
+*.so
+*.lo
+*.la
+*.dll
+*.exe
+*.out
+*.obj
+*.lib
+*.exp
+*.ilk
+*.pdb
+*.sbr
+*.bsc
+*.res
+*.pch
+*.ncb
+*.suo
+*.opt
+*.user
+*.manifest
+*.map
+*.tds
+*.coff
+*.idb
+*.ipch
+*.iws
+*.vcproj
+*.vcxproj
+*.vcxproj.filters
+*.sln
+*.bak
+*.orig
+*.rej
+*.swp
+*.swo
+*.tmp
+*~
+*.log
+*.diff
+*.patch
+*.stackdump
+*.core
+*.d
+
+# Dependency directories
+node_modules/
+vendor/
+venv/
+.venv/
+env/
+.env/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE specific files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.c9/
+*.sublime-project
+*.sublime-workspace
+
+# Operating system specific files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Compiled Python files
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+
+# Compiled Java files
+*.class
+*.jar
+*.war
+*.ear
+
+# Test/coverage reports
+.nyc_output/
+coverage/
+.coverage
+*.gcno
+*.gcda
+*.gcov
+
+# Configuration files
+.env
+.env.*.local
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Editor backup files
+*.bak
+*~
+# Vim swap files
+*.swp
+*.swo
+
+# macOS specific
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows specific
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux specific
+*.swp
+*.swo
+*~

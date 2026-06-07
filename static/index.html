@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabe Halstead</title>
+    <meta
+      name="description"
+      content="Professional portfolio of Gabe Halstead, Computer Science Student and System Developer."
+    />
+    <meta
+      name="keywords"
+      content="Gabe Halstead, Gabriel Halstead, Software Engineering, SWE, Portfolio, Computer Science, System Developer, Purdue University, Exceptional"
+    />
+    <meta name="author" content="Gabe Halstead" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gabriel Halstead's Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Professional portfolio of Gabe Halstead, Computer Science Student and System Developer."
+    />
+    <meta name="twitter:image" content="med/ninja-ex.avif" />
+    <link rel="canonical" href="https://gabe.halste.ad/" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self';"
+    />
+    <meta property="og:title" content="Gabriel Halstead's Portfolio" />
+    <meta
+      property="og:description"
+      content="Professional portfolio of Gabe Halstead, Computer Science Student and System Developer."
+    />
+    <meta property="og:image" content="med/ninja-ex.avif" />
+    <meta property="og:url" content="https://gabe.halste.ad" />
+
+    <link rel="icon" href="med/ninja-head.avif" type="image/avif" />
+
+    <!-- Preconnect hints for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="preconnect" href="https://www.google-analytics.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <!-- Preload critical CSS -->
+    <link rel="preload" href="css/index.min.css" as="style" />
+    <link rel="stylesheet" href="css/index.min.css" />
+  </head>
+  <body>
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+      <div
+        style="
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+        "
+      >
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Loading...</p>
+      </div>
+    </div>
+
+    <!-- background image -->
+    <img
+      src="med/crump-bg.avif"
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      style="
+        position: absolute;
+        top: 0%;
+        right: 0%;
+        left: auto;
+        transform: none;
+        width: 105vw;
+        height: 105vh;
+      "
+    />
+    <div
+      id="decoration"
+      style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        scale: 1;
+        width: 100%;
+        height: 100%;
+        transition: scale 0.5s cubic-bezier(0, 2, 0.6, 1);
+      "
+    >
+      <!-- sun -->
+      <div class="slide-wrapper" id="sun-wrapper">
+        <img
+          id="orig-sun"
+          class="sun1"
+          src="med/orig-sun.avif"
+          alt="Paper Sun"
+        />
+      </div>
+      <div class="slide-wrapper" id="sun2-wrapper">
+        <img
+          id="orig-sun2"
+          src="med/orig-sun.avif"
+          alt="Paper Sun"
+          class="pc"
+        />
+      </div>
+      <div class="slide-wrapper" id="cloud1-wrapper">
+        <img
+          id="orig-cloud1"
+          src="med/orig-cloud.avif"
+          alt="Paper Cloud1"
+          class="pc"
+          loading="eager"
+        />
+      </div>
+      <div class="slide-wrapper" id="cloud2-wrapper">
+        <img
+          id="orig-cloud2"
+          src="med/orig-cloud.avif"
+          alt="Paper Cloud2"
+          class="pc"
+          loading="eager"
+        />
+      </div>
+      <img
+        id="tree1"
+        src="med/orig-cherry.avif"
+        alt="Paper Cherry Tree"
+        class="pc"
+        loading="eager"
+        style="
+          position: absolute;
+          bottom: 0%;
+          right: 0%;
+          height: 70vh;
+          width: auto;
+        "
+      />
+      <img
+        id="tree2"
+        src="med/orig-cherry.avif"
+        alt="Cherry Tree"
+        class="pc-tree"
+        loading="eager"
+        style="position: absolute; bottom: 0%; left: 0%"
+      />
+      <div class="ninja-wrapper pc-ninja">
+        <img
+          id="ninja"
+          src="med/ninja.avif"
+          alt="Ninja"
+          loading="eager"
+          fetchpriority="high"
+          style="display: block; width: auto; height: 35vh"
+        />
+        <div class="eyes-container">
+          <div class="eye left"><div class="pupil"></div></div>
+          <div class="eye right"><div class="pupil"></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- button container -->
+    <div
+      class="button-container"
+      style="
+        display: flex;
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 30vw;
+      "
+    >
+      <a class="button" id="home-btn" href="/" role="button">
+        <img
+          src="med/ddakji-yellow.avif"
+          alt=""
+          class="button-img"
+          loading="eager"
+        />
+        <div class="button-text" style="color: black">Home</div>
+      </a>
+      <a class="button" id="about-btn" href="/about" role="button">
+        <img
+          src="med/ddakji-blue.avif"
+          alt=""
+          class="button-img"
+          loading="eager"
+        />
+        <div class="button-text" style="color: white">About</div>
+      </a>
+      <a class="button" id="contact-btn" href="/contact" role="button">
+        <img
+          src="med/ddakji-yellow.avif"
+          alt=""
+          class="button-img"
+          loading="eager"
+        />
+        <div class="button-text" style="color: black">Contact</div>
+      </a>
+      <a class="button" id="project-btn" href="/projects" role="button">
+        <img
+          src="med/ddakji-blue.avif"
+          alt=""
+          class="button-img"
+          loading="eager"
+        />
+        <div class="button-text" style="color: white">Projects</div>
+      </a>
+    </div>
+
+    <!-- content sections -->
+    <div id="home-content" class="content-section show">
+      <div class="content-inner">
+        <h1
+          class="content-inner-h1"
+          style="
+            font-size: 12vh;
+            text-align: center;
+            font-family: var(--Custom);
+            color: black;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35))
+              drop-shadow(-8px 8px 3px rgba(0, 0, 0, 0.35));
+            -webkit-text-stroke: 0.3px white;
+            text-stroke: 0.3px white;
+            margin-bottom: 0px;
+          "
+        >
+          Gabe Halstead
+        </h1>
+        <p
+          id="home-tagline"
+          class="content-inner-p"
+          style="
+            font-size: 4vh;
+            text-align: center;
+            font-family: var(--Custom);
+            color: #000000;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35))
+              drop-shadow(-8px 8px 3px rgba(0, 0, 0, 0.35));
+            -webkit-text-stroke: 0.2px white;
+            text-stroke: 0.2px white;
+            margin-top: 0px;
+          "
+        >
+          Replaced by data.json
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <iframe
+        id="resume-iframe"
+        src="GWH-resume.pdf#pagemode=none&scrollbar=0"
+        type="application/pdf"
+        class="resume-class pc"
+        title="Resume PDF"
+      ></iframe>
+      <div id="about-card" class="about-class">
+        <img
+          src="med/description-paper-pale.avif"
+          alt="Folded paper"
+          loading="eager"
+          style="width: 100%; height: 100%; position: absolute; left: 0%"
+        />
+        <p
+          class="phone-font"
+          style="
+            width: 90%;
+            height: 90%;
+            position: absolute;
+            left: -5%;
+            font-family: var(--Custom);
+          "
+        >
+          An enthusiastic Computer Security and Systems specialist bringing ease
+          and trust into a demanding field of work. Located in Indiana, studying
+          at Purdue University. Feel free to get a resume
+          <a
+            href="GWH-resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="color: #1a237e; background-color: #d4a420"
+            class="hover-link"
+            >here!</a
+          >
+          <!-- <br />
+          <br />
+          <a
+            id="btn-skills"
+            href="#skills"
+            class="hover-link"
+            style="
+              color: #d4a420;
+              background-color: #1a237e;
+              display: inline-block;
+              margin-bottom: 10px;
+              padding: 2px 5px;
+              text-decoration: none;
+            "
+            >>SKILLS<</a
+          >
+          <a
+            id="btn-education"
+            href="#education"
+            class="hover-link"
+            style="
+              color: #d4a420;
+              background-color: #1a237e;
+              display: inline-block;
+              margin-bottom: 10px;
+              padding: 2px 5px;
+              text-decoration: none;
+            "
+            >>EDUCATION<</a
+          >
+          <a
+            id="btn-experience"
+            href="#experience"
+            class="hover-link"
+            style="
+              color: #d4a420;
+              background-color: #1a237e;
+              display: inline-block;
+              margin-bottom: 10px;
+              padding: 2px 5px;
+              text-decoration: none;
+            "
+            >>EXPERIENCE<</a
+          > -->
+        </p>
+      </div>
+    </div>
+    <div id="about-content" class="content-section">
+      <div class="content-inner">
+        <h1
+          style="
+            font-size: 8vh;
+            text-justify: center;
+            align-self: center;
+            font-family: var(--Custom);
+            color: #1a237e;
+            position: absolute;
+            left: -35vw;
+            top: -16vh;
+            filter: drop-shadow(-8px 8px 3px rgba(0, 0, 0, 0.35));
+          "
+        >
+          About
+        </h1>
+      </div>
+    </div>
+
+    <div
+      id="contact-btns"
+      class=""
+      style="display: flex; flex-direction: column; align-items: center"
+    >
+      <!-- Contact buttons will be loaded dynamically from data.json -->
+    </div>
+    <div id="contact-card" class="contact-card-lineup-img">
+      <img
+        src="med/description-paper-pale.avif"
+        alt="Folded paper"
+        loading="eager"
+        style="width: 100%; height: 100%"
+      />
+      <p
+        id="contact-description"
+        style="
+          font-size: 3.5vh;
+          text-align: center;
+          font-family: var(--Custom);
+          color: #000000;
+          margin: 5vw;
+          z-index: 5;
+          position: absolute;
+          top: 0%;
+          left: 0%;
+        "
+      >
+        <!-- Contact description will be loaded from data.json -->
+      </p>
+    </div>
+    <div id="contact-content" class="content-section">
+      <div class="content-inner contact-card-lineup-p">
+        <h1
+          style="
+            font-size: 8vh;
+            font-family: var(--Custom);
+            color: #1a237e;
+            position: absolute;
+            top: -20vh;
+            left: 30%;
+            filter: drop-shadow(-8px 8px 3px rgba(0, 0, 0, 0.35));
+          "
+        >
+          Contact
+        </h1>
+      </div>
+    </div>
+
+    <svg class="mask-size">
+      <defs>
+        <mask id="imageMask">
+          <image
+            class="mask-size"
+            href="med/crump-pic-filter.avif"
+            x="0"
+            y="0"
+          />
+        </mask>
+      </defs>
+    </svg>
+    <div class="project-tray" id="project-tray">
+      <!-- Projects will be loaded dynamically from data.json -->
+    </div>
+
+    <div id="project-content" class="content-section">
+      <div class="content-inner">
+        <h1
+          class="pc"
+          style="
+            font-size: 8vh;
+            font-family: var(--Custom);
+            color: #1a237e;
+            top: -40vh;
+            right: -47vw;
+            position: absolute;
+            z-index: -15;
+            filter: drop-shadow(-8px 8px 3px rgba(0, 0, 0, 0.35));
+          "
+        >
+          Projects
+        </h1>
+      </div>
+    </div>
+
+    <!-- About Overlay -->
+    <div id="about-overlay" class="overlay-hidden">
+      <div class="overlay-backdrop" onclick="closeAboutOverlay()"></div>
+      <div class="overlay-paper">
+        <button class="overlay-close" onclick="closeAboutOverlay()">X</button>
+        <div class="overlay-inner">
+          <h2 id="overlay-title">Title</h2>
+          <div id="overlay-body">Content goes here...</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/index.min.js"></script>
+
+    <!-- Google Analytics (deferred for performance) -->
+    <script>
+      window.addEventListener("load", function () {
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=G-CM4CS0CGFN";
+        document.head.appendChild(script);
+
+        script.onload = function () {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            dataLayer.push(arguments);
+          }
+          gtag("js", new Date());
+          gtag("config", "G-CM4CS0CGFN");
+        };
+      });
+    </script>
+  </body>
+</html>

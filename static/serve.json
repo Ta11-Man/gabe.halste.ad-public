@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/projects/:id/", "destination": "/projects/:id/index.html" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/projects", "destination": "/index.html" }
+  ]
+}

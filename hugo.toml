@@ -1,0 +1,4 @@
+baseURL = 'https://gabe.halste.ad/'
+languageCode = 'en-us'
+title = 'Gabe Halstead'
+disableKinds = ["home", "section"]

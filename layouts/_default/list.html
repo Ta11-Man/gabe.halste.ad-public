@@ -1,0 +1,30 @@
+{{ define "main" }}
+<div class="container">
+    <section class="project-header" style="height: 40vh; margin-bottom: 3rem;">
+        <div class="header-overlay"></div>
+        <h1 class="project-title">{{ .Title }}</h1>
+    </section>
+
+    <div class="content-section">
+        <ul class="materials-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+            {{ range .Pages }}
+            <li style="text-align: left; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+                <a href="{{ .RelPermalink }}" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+                    {{ with .Params.header_image }}
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="{{ . }}" alt="{{ $.Title }}" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;" />
+                    </div>
+                    {{ end }}
+                    <div style="padding: 1.5rem;">
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-accent);">{{ .Title }}</h3>
+                        {{ with .Description }}
+                        <p style="font-size: 0.9rem; margin-bottom: 0;">{{ . }}</p>
+                        {{ end }}
+                    </div>
+                </a>
+            </li>
+            {{ end }}
+        </ul>
+    </div>
+</div>
+{{ end }}
